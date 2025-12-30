@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{packageName}};
+
+use App\Concerns\DTO\RequestDTO;
+use App\Constants\Constants;
+use {{columnConstantNamespace}}\{{model}}ColumnConstants;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
+
+class {{dtoName}}RequestDTO implements RequestDTO
+{
+    public function fromRequest(FormRequest|Request $request): self
+    {
+        // Handle request data assignment here
+
+        return $this;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            // Return your data as an array here
+        ];
+    }
+}

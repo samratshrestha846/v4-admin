@@ -1,0 +1,84 @@
+<?php
+
+namespace {{packageName}};
+
+use App\Concerns\Response\ResponseHelper;
+use App\Constants\Constants;
+use App\Exceptions\CustomException;
+use App\Http\Controllers\Controller;
+use {{servicePackageName}}\{{model}}Service;
+use {{requestPackageName}}\{{model}}ListRequest;
+use {{requestPackageName}}\{{model}}ListRequestDTO;
+use {{requestPackageName}}\{{model}}CreateRequest;
+use {{requestPackageName}}\{{model}}CreateRequestDTO;
+use {{requestPackageName}}\{{model}}UpdateRequest;
+use {{requestPackageName}}\{{model}}UpdateRequestDTO;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class {{model}}Controller extends Controller
+{
+    use ResponseHelper;
+    public function __construct(protected {{model}}Service ${{modelCamelCase}}Service)
+    {}
+
+    public function index({{model}}ListRequest $request): JsonResponse
+    {
+        $requestDto = (new {{model}}ListRequestDTO(
+            search: $request->input('search'),
+            pageSize: $request->input('page_size', Constants::DEFAULT_PAGE_SIZE),
+            sortBy: $request->input('sort', 'id'),
+            sortDirection: $request->input('direction', 'desc'),
+        ));
+
+        return $this->responsePaginate($this->{{modelCamelCase}}Service->list($requestDto));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param {{model}}CreateRequest $request
+     * @return JsonResponse
+     */
+    public function store({{model}}CreateRequest $request): JsonResponse
+    {
+        $requestDto = (new {{model}}CreateRequestDTO)->fromRequest($request);
+
+        return $this->responseCreated($this->{{modelCamelCase}}Service->create($requestDto));
+    }
+
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function show(Request $request, int $id): JsonResponse
+    {
+        return $this->responseOk($this->{{modelCamelCase}}Service->getById($id));
+    }
+
+
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function update({{model}}UpdateRequest $request, $id): JsonResponse
+    {
+        $requestDTO = (new {{model}}UpdateRequestDTO)->fromRequest($request);
+
+        return $this->responseOk($this->{{modelCamelCase}}Service->update($requestDTO, (int) $id));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return JsonResponse
+     */
+    public function destroy(int $id): JsonResponse
+    {
+        $this->{{modelCamelCase}}Service->delete($id);
+
+        return $this->responseDeleted();
+    }
+}

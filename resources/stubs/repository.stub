@@ -1,0 +1,15 @@
+<?php
+
+namespace {{packageName}};
+
+use App\Repositories\BaseDBRepository;
+use {{modelPackageName}};
+
+class {{model}}Repository extends BaseDBRepository implements {{model}}RepositoryInterface
+{
+  protected function model(): {{model}}
+  {
+      return new {{model}};
+  }
+}
+

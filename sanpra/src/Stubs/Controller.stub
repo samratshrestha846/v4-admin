@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers\{module};
+
+use Exception;
+use Illuminate\Http\Request;
+use App\Traits\ResponseTrait;
+use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\{module}\{module}CreateRequest;
+use App\Http\Requests\{module}\{module}UpdateRequest;
+use App\Repositories\{module}\{module}Repository;
+
+
+class {module}Controller extends Controller
+{
+
+     use ResponseTrait;
+
+     /**
+      * @var {module}Repository
+      */
+     protected {module}Repository $repository;
+
+     /**
+      * @param  {module}Repository  $repository
+      */
+     public function __construct({module}Repository $repository)
+     {
+         $this->repository = $repository;
+     }
+
+     /**
+      * @param  Request  $request
+      * @return JsonResponse
+      */
+     public function index(Request $request): JsonResponse
+     {
+         return $this->responseOk($this->repository->getAll($request));
+     }
+
+     /**
+      * @param  {module}CreateRequest  $request
+      * @return JsonResponse
+      * @throws Exception
+      */
+     public function store({module}CreateRequest $request): JsonResponse
+     {
+         return $this->responseOk($this->repository->create($request->all()));
+     }
+
+     /**
+      * @param  Request  $request
+      * @param $id
+      * @return JsonResponse
+      */
+     public function show(Request $request, $id): JsonResponse
+     {
+         return $this->responseOk($this->repository->getById($id));
+     }
+
+     /**
+      * @param  {module}UpdateRequest  $request
+      * @param $id
+      * @return JsonResponse
+      * @throws Exception
+      */
+     public function update({module}UpdateRequest $request, $id): JsonResponse
+     {
+         return $this->responseOk($this->repository->update($request, $id));
+     }
+
+     /**
+      * @param  Request  $request
+      * @param $id
+      * @return JsonResponse
+      * @throws Exception
+      */
+     public function destroy(Request $request, $id): JsonResponse
+     {
+         return $this->responseOk($this->repository->delete($id));
+     }
+ }

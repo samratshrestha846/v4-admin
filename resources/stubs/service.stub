@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{packageName}};
+
+use {{dtoPackageName}}\{{model}}CreateRequestDTO;
+use {{dtoPackageName}}\{{model}}UpdateRequestDTO;
+use {{dtoPackageName}}\{{model}}ListRequestDTO;
+use {{modelPackageName}};
+use {{resourcePackageName}}\{{model}}Resource;
+use {{repositoryPackageName}}\{{model}}RepositoryInterface;
+use App\Services\RequestServices\BaseRequestService;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
+class {{model}}Service extends BaseRequestService
+{
+    public function __construct(
+        protected {{model}}RepositoryInterface ${{modelCamelCase}}Repository
+    ) {
+        $this->jsonResource = new {{model}}Resource([]);
+    }
+
+
+    public function list({{model}}ListRequestDTO $requestListDTO): LengthAwarePaginator
+    {
+        return $this->paginationToResource($this->{{modelCamelCase}}Repository->getPaginated($requestListDTO->pageSize));
+    }
+
+    public function create({{model}}CreateRequestDTO $requestDTO): JsonResource|Model
+    {
+        ${{modelCamelCase}} = $this->{{modelCamelCase}}Repository->create($requestDTO->toArray());
+        return $this->toJsonResource(${{modelCamelCase}});
+    }
+
+    public function update({{model}}UpdateRequestDTO $requestDTO, int $id): JsonResource|Model
+    {
+        ${{modelCamelCase}} = $this->{{modelCamelCase}}Repository->update($requestDTO->toArray(), $id);
+        return $this->toJsonResource(${{modelCamelCase}});
+    }
+
+    public function delete(int $id): void
+    {
+        $this->{{modelCamelCase}}Repository->delete($id);
+    }
+
+    public function getById(int $id): JsonResource|Model
+    {
+        return $this->toJsonResource($this->{{modelCamelCase}}Repository->getById($id));
+    }
+}

@@ -1,0 +1,50 @@
+name: Auto-fix Laravel Pint formatting
+
+on:
+  push:
+    branches:
+      - development
+    paths:
+      - '**/*.php'
+
+jobs:
+  pint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --ignore-platform-req=ext-gd
+
+      - name: Run Pint check
+        id: pint-check
+        run: |
+          ./vendor/bin/pint --test .
+        continue-on-error: true
+
+      - name: Apply Pint fixes
+        if: steps.pint-check.outcome == 'failure'
+        run: |
+          ./vendor/bin/pint
+
+      - name: Create Pull Request with fixes
+        if: steps.pint-check.outcome == 'failure'
+        uses: peter-evans/create-pull-request@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          title: Auto-format code with Laravel Pint
+          commit-message: run Pint to fix code style
+          branch-suffix: timestamp
+          base: development
+          assignees: ${{ github.actor }}
+          reviewers: ${{github.actor}}
+          body: |
+            This PR applies Laravel Pint to automatically fix code style issues detected in your push.

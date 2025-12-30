@@ -1,0 +1,7 @@
+<?php
+
+namespace {{packageName}};
+
+use App\Repositories\BaseDBRepositoryInterface;
+
+interface {{model}}RepositoryInterface extends BaseDBRepositoryInterface {}

@@ -1,0 +1,28 @@
+<?php
+
+namespace {{packageName}};
+use App\Swagger\Resources\PaginatedResource;
+use OpenApi\Annotations as OA;
+
+/**
+ * @OA\Schema(
+ *     title="{{model}}ListResource",
+ *     description="{{model}} List Resource model",
+ *
+ *     @OA\Xml(
+ *         name="{{model}}ListResource"
+ *     )
+ * )
+ */
+class {{model}}ListResource extends PaginatedResource
+{
+     /**
+      * @OA\Property(
+      *     title="Data",
+      *     description="Data wrapper"
+      * )
+      *
+      * @var \{{packageName}}\{{model}}Resource[]
+      */
+     public array $data = [];
+}

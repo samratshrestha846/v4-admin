@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Repositories\{module};
+
+use Exception;
+use App\Models\{module};
+use Illuminate\Http\Request;
+use JetBrains\PhpStorm\Pure;
+use Illuminate\Support\Facades\DB;
+use App\Repositories\BaseRepository;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Contracts\Pagination\Paginator;
+
+class {module}Repository extends BaseRepository
+{
+
+    /**
+     * @param  {module}  $model
+     */
+    #[Pure] public function __construct({module} $model)
+    {
+        parent::__construct($model);
+    }
+
+    /**
+     * @param  Request  $request
+     * @return Paginator
+     */
+    public function getAll(Request $request): Paginator
+    {
+        $model = $this->model->orderByDesc('id');
+        return $model->paginate();
+    }
+
+    /**
+     * @param  array  $attributes
+     * @return {module}
+     * @throws Exception
+     */
+    public function create(array $attributes): {module}
+    {
+        DB::beginTransaction();
+        try {
+            $model = $this->model->create($attributes);
+            DB::commit();
+            return $model;
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+    }
+
+    /**
+     * @param  int  $id
+     * @return Model
+     */
+    public function getById(int $id): Model
+    {
+        return $this->model->find($id);
+    }
+
+    /**
+     * @param  Request  $request
+     * @param $id
+     * @return {module}
+     * @throws Exception
+     */
+    public function update(Request $request, $id): {module}
+    {
+        DB::beginTransaction();
+        try {
+            $model = $this->model->find($id);
+            $model->where('id', $id)->update($request->all());
+            DB::commit();
+            return $model->refresh();
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+    }
+
+    /**
+     * @param $id
+     * @return bool
+     * @throws Exception
+     */
+    public function delete($id): bool
+    {
+        DB::beginTransaction();
+        try {
+            $model = $this->model->findOrFail($id);
+            $model->delete();
+            DB::commit();
+            return true;
+        } catch (Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
+    }
+}

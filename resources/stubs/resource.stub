@@ -1,0 +1,17 @@
+<?php
+
+namespace {{packageName}};
+use Illuminate\Http\Resources\Json\JsonResource;
+use {{columnConstantNamespace}}\{{model}}ColumnConstants;
+
+
+class {{model}}Resource extends JsonResource
+{
+     #[\Override]
+     public function toArray($request): array
+     {
+        return [
+            {{model}}ColumnConstants::ID=>$this->id
+        ];
+     }
+}

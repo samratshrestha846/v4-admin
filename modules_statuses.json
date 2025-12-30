@@ -1,0 +1,12 @@
+{
+    "Horticulture": true,
+    "Note": true,
+    "Setting": true,
+    "CarbonCredit": true,
+    "Auth": true,
+    "Device": true,
+    "Site": true,
+    "Customer": true,
+    "Dashboard": true,
+    "DITConnect": true
+}

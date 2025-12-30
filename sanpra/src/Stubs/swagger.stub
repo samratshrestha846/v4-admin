@@ -1,0 +1,169 @@
+<?php
+
+/**
+ * @OA\Schema (
+ *      description="{module} Model",
+ *      title="{module} model",
+ *      schema="{module}",
+ *      @OA\Xml(
+ *          name="{module}"
+ *      ),
+ *      @OA\Property (property="title", type="string", description="Title", title="Title"),
+ *
+ * )
+ * )
+ */
+
+
+/**
+ * @OA\RequestBody(
+ *     request="Add{module}",
+ *     description="{module} object to be stored",
+ *     required=true,
+ *     @OA\JsonContent(ref="#/components/schemas/{module}")
+ * )
+ */
+
+/**
+ * Create a {module}
+ *
+ * @OA\Post(
+ *     path="/api/{routePath}",
+ *     tags={"{module}"},
+ *     security={{ "bearerAuth": {} }},
+ *     requestBody={"$ref":"#components/requestBodies/Add{module}"},
+ *     @OA\Response(
+ *      response=200,
+ *      description="Successfull"
+ *     ),
+ *      @OA\Response(
+ *         response=401,
+ *         description="Unauthorized"
+ *     ),
+ * )
+ */
+
+
+/**
+ * Show {module} detail
+ *
+ * @OA\Get (
+ *     path="/api/{routePath}/{id}",
+ *     tags={"{module}"},
+ *     security={{ "bearerAuth": {} }},
+ *     @OA\Parameter (
+ *     name="id",
+ *     in="path",
+ *     description="ID of a {module}",
+ *     required=true,
+ *      @OA\Schema(
+ *          type="integer"
+ *      ),
+ *     ),
+ *
+ *     @OA\Response(
+ *      response=200,
+ *      description="Successfull"
+ *    ),
+ *
+ *    @OA\Response(
+ *      response=500,
+ *      description="Server Error"
+ *    ),
+ * )
+ */
+
+/**
+ * Update {module}
+ *
+ * @OA\Put(
+ *     path="/api/{routePath}/{id}",
+ *     tags={"{module}"},
+ *     security={{ "bearerAuth": {} }},
+ *     @OA\Parameter (
+ *     name="id",
+ *     in="path",
+ *     description="ID of a {module}",
+ *     required=true,
+ *      @OA\Schema(
+ *          type="integer"
+ *      ),
+ *     ),
+ *     requestBody={"$ref":"#components/requestBodies/Add{module}"},
+ *     @OA\Response(
+ *      response=200,
+ *      description="Successfull"
+ *     ),
+ *      @OA\Response(
+ *         response=401,
+ *         description="Unauthorized"
+ *     ),
+ * )
+ */
+
+/**
+ * Delete {module}
+ *
+ * @OA\Delete(
+ *     path="/api/{routePath}/{id}",
+ *     tags={"{module}"},
+ *     security={{ "bearerAuth": {} }},
+ *     @OA\Parameter (
+ *     name="id",
+ *     in="path",
+ *     description="ID of a {module}",
+ *     required=true,
+ *      @OA\Schema(
+ *          type="integer"
+ *      ),
+ *     ),
+ *     @OA\Response(
+ *      response=200,
+ *      description="Successfull"
+ *     ),
+ *      @OA\Response(
+ *         response=401,
+ *         description="Unauthorized"
+ *     ),
+ * )
+ */
+
+
+/**
+ * Show {module} List
+ *
+ * @OA\Get (
+ *     path="/api/{routePath}",
+ *     tags={"{module}"},
+ *     security={{ "bearerAuth": {} }},
+ *
+ *      @OA\Parameter (
+ *      name="search",
+ *      description="Search {module} by name",
+ *      in="query",
+ *      @OA\Schema(
+ *          type="string"
+ *          ),
+ *      ),
+ *
+ *     @OA\Parameter (
+ *      name="page",
+ *      description="Page Number",
+ *      in="query",
+ *      @OA\Schema(
+ *          type="integer",
+ *          minimum=1
+ *          ),
+ *      ),
+ *
+ *     @OA\Response(
+ *      response=200,
+ *      description="Successfull"
+ *    ),
+ *
+ *    @OA\Response(
+ *      response=500,
+ *      description="Server Error"
+ *    ),
+ * )
+ */

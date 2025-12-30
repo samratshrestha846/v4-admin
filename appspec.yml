@@ -1,0 +1,42 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /var/www/html
+hooks:
+  BeforeInstall:
+    - location: .tf/install_dependencies.sh
+      timeout: 300
+      runas: root
+    - location: .tf/set_env.sh
+      timeout: 300
+      runas: root
+  AfterInstall:
+    - location: .tf/setup_laradock.sh
+      timeout: 3600
+      runas: root
+    - location: .tf/fetch_app_env.sh
+      timeout: 300
+      runas: root
+    - location: .tf/fetch_laradock_env.sh
+      timeout: 300
+    - location: .tf/setup_nginx.sh
+      timeout: 300
+      runas: root
+    - location: .tf/setup_supervisor.sh
+      timeout: 300
+      runas: root
+  ApplicationStart:
+    - location: .tf/configure_application.sh
+      timeout: 3600
+      runas: root
+    - location: .tf/install_crontab.sh
+      timeout: 300
+      runas: root
+    - location: .tf/install_certbot_renew_crontab.sh
+      timeout: 300
+      runas: root
+  ValidateService:
+    - location: .tf/validate_service.sh
+      timeout: 300
+      runas: root

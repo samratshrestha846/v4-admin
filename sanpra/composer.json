@@ -1,0 +1,6 @@
+{
+    "name": "prasan/sanpra",
+    "description": "Basic Package for APIs and CRUD Operations",
+    "minimum-stability": "dev",
+    "require": {}
+}

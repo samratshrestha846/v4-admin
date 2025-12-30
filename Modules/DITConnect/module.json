@@ -1,0 +1,11 @@
+{
+    "name": "DITConnect",
+    "alias": "ditconnect",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\DITConnect\\Providers\\DITConnectServiceProvider"
+    ],
+    "files": []
+}

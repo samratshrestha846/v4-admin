@@ -1,0 +1,11 @@
+{
+    "name": "Horticulture",
+    "alias": "horticulture",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Horticulture\\Providers\\HorticultureServiceProvider"
+    ],
+    "files": []
+}

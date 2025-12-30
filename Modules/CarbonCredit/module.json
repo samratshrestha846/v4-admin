@@ -1,0 +1,11 @@
+{
+    "name": "CarbonCredit",
+    "alias": "carboncredit",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CarbonCredit\\Providers\\CarbonCreditServiceProvider"
+    ],
+    "files": []
+}

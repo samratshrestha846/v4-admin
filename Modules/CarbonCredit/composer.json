@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/carboncredit",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\CarbonCredit\\": "app/",
+            "Modules\\CarbonCredit\\Database\\Factories\\": "database/factories/",
+            "Modules\\CarbonCredit\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\CarbonCredit\\Tests\\": "tests/"
+        }
+    }
+}
